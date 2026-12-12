@@ -1,5 +1,7 @@
 # A Hölder continuous density for the random tribonacci Rauzy measure
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25115444.svg)](https://doi.org/10.5281/zenodo.25115444)
+
 Yitzchak Shmalo, December 2026.
 
 ## Abstract
