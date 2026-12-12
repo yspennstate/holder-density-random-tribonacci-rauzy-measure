@@ -1,0 +1,18 @@
+method=exact integer arithmetic; seed=none
+box=(70, 54, 15); coefficient triples=476439; depth=8
+bounded lattice offsets=373; nonempty ordered pair intervals=2679
+depth | terminal events for sources 1,2,3 | intervals with an uncovered point
+field-sign, disk-boundary and half-open endpoint controls: passed
+    0 | (1, 1, 1)                       | 2676
+    1 | (4, 2, 1)                       | 2664
+    2 | (11, 5, 4)                      | 2622
+    3 | (25, 15, 11)                    | 2542
+    4 | (54, 36, 25)                    | 2376
+    5 | (112, 79, 54)                   | 2034
+    6 | (225, 166, 112)                 | 1362
+    7 | (440, 337, 225)                 | 372
+    8 | (847, 665, 440)                 | 0
+depth-seven witness (scaled lattice shift, zero-based colors, scaled interval endpoints), first uncovered point:
+(((-24, -14, -7), 0, 1, (0, 0, 0), (13, 6, 4)), (1, 0, 0))
+outside-disk offset (-83, 100, 0): depth-eight uncovered point (77, 48, 8)
+largest root-enclosure denominator: 1099511627776

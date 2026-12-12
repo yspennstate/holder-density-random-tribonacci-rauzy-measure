@@ -1,0 +1,19 @@
+command: python3 certify.py
+seed: none (deterministic exact integer arithmetic)
+pair bounds: |a| <= 70, |b| <= 54, |c| <= 15, |ell(v)| <= 1, |chi(v)| <= 14
+geometric pair states: 2679
+depth, failing states, failing intervals: 0 2676 2676
+depth, failing states, failing intervals: 1 2664 2664
+depth, failing states, failing intervals: 2 2622 2628
+depth, failing states, failing intervals: 3 2542 2632
+depth, failing states, failing intervals: 4 2376 2868
+depth, failing states, failing intervals: 5 2034 3802
+depth, failing states, failing intervals: 6 1362 3360
+depth, failing states, failing intervals: 7 372 506
+depth, failing states, failing intervals: 8 0 0
+depth, possible prefixes by parent, failing states: 0 (1, 1, 1) 2676
+depth, possible prefixes by parent, failing states: 1 (4, 2, 1) 2664
+depth, possible prefixes by parent, failing states: 2 (11, 5, 4) 2622
+depth, possible prefixes by parent, failing states: 7 (440, 337, 225) 372
+depth, possible prefixes by parent, failing states: 8 (847, 665, 440) 0
+all checks passed

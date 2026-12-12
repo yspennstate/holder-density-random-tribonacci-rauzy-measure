@@ -1,0 +1,358 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\makeatletter\g@addto@macro\UrlBreaks{\do\-}\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+
+\title{A H\"older continuous density for the random tribonacci Rauzy measure}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Gohlke, Mitchell, Rust and Samuel showed that the Rauzy measure of a compatible irreducible Pisot random substitution is
+absolutely continuous with a bounded density, and asked how smooth this density is. For the random tribonacci
+substitution $1\mapsto12$ with probability $p$ and $1\mapsto21$ with probability $1-p$, $2\mapsto13$, $3\mapsto1$, we show
+that for every $0<p<1$ the density is globally H\"older continuous on the contracting plane. The proof lifts the density to fibres over a torus, where the
+random substitution acts by a column-stochastic map, and couples any two points of a fibre within eight steps with
+probability at least $\min(p,1-p)^{16}$. The coupling rests on a finite interval computation in exact arithmetic, which is
+distributed with the paper.
+\end{abstract}
+
+\section{Introduction}
+
+A random substitution replaces each letter of a word, independently at every occurrence, by one of several words with
+given probabilities. Gohlke, Mitchell, Rust and Samuel \cite{GMRS} built a Rauzy fractal for every compatible
+irreducible Pisot random substitution and a natural measure on it, the Rauzy measure, obtained as the limit of the
+expected distribution of projected prefixes. They proved that this measure is absolutely continuous with respect to
+Lebesgue measure with a bounded density \cite[Section~5 and Corollary~5.18]{GMRS}, and asked how smooth the density is and which
+general criteria ensure that it is continuous \cite[Question~8.9]{GMRS}.
+
+The question comes from diffraction theory. For the random Fibonacci substitution, Baake, Spindeler and Strungaru wrote the
+densities as convolutions of an indicator function with an infinite Bernoulli convolution and showed that they are
+continuous with compact support \cite[Proposition~3.15]{BSS}, and they carried the analysis over to the random noble
+means substitutions \cite[Section~4]{BSS}. Continuity is what allowed them to apply a theorem on weighted model sets
+\cite[Theorem~9.5]{BG}, quoted as \cite[Theorem~3.18]{BSS}, and to identify the pure point part of the diffraction.
+Gohlke, Mitchell, Rust and Samuel explain that continuity of the density is the essential step for extending this to
+other random substitutions \cite[Section~8]{GMRS}. In the Fibonacci and noble means examples the internal space is the
+real line.
+
+We answer the first part of the question for the random tribonacci substitution of \cite[Example~7.3]{GMRS}, whose
+internal space is a plane. For $0<p<1$ it is
+\[
+\vartheta_p\colon\ 1\mapsto\begin{cases}12&\text{with probability }p,\\21&\text{with probability }1-p,\end{cases}
+\qquad 2\mapsto13,\qquad 3\mapsto1.
+\]
+Start with the letter $1$ and let $W_n$ be the random word after $n$ steps. Let $c(w)\in\Z^3$ count the letters of a
+word $w$, let $H$ be the contracting plane of the substitution matrix and $\pi$ the projection onto $H$ along the
+positive right eigenvector. For $0\le j\le|W_n|$ write $W_n[1:j]$ for the prefix of length $j$.
+
+\begin{theorem}\label{thm:main}
+Let $0<p<1$. The measures
+\[
+\E\Bigl[\frac1{|W_n|}\sum_{j=0}^{|W_n|-1}\delta_{\pi c(W_n[1:j])}\Bigr]
+\]
+converge weakly to a probability measure on $H$ with a density $f$ for which there are $C<\infty$ and $\alpha>0$ with
+$|f(x)-f(y)|\le C\|x-y\|^\alpha$ for all $x,y\in H$. For $p=1/2$ one can take $\alpha=1.35\cdot10^{-6}$.
+\end{theorem}
+
+In words: the Rauzy measure of the random tribonacci substitution has a continuous density, and nearby points of the
+plane carry nearly the same weight, with an explicit modulus of continuity. The limit is the Rauzy measure of
+\cite{GMRS}, which they obtain both from the expected measures used here \cite[Section~5.1]{GMRS} and almost surely
+along a single realisation \cite[Section~5]{GMRS}; the convergence is proved again below because the proof uses the
+recursion it comes with. The exponent is far from optimal: it is what a coupling of probability $\min(p,1-p)^{16}$ in
+every block of eight steps gives against a Lipschitz growth of $3\lambda^{1/2}$ per step.
+
+The idea is to look at the density in a fibred picture. Adding the expanding coordinate turns the planar densities into
+a function on $\R\times\C$ whose fibre sums over the lattice of letter counts are constant, and the random substitution
+acts fibrewise by a column-stochastic map: a point of a fibre goes to one point of the image fibre, which is chosen by the
+replacement word. If any two points of a fibre can be steered to the same point by a fixed number of choices of words,
+the two images of any two initial weights become close geometrically fast, and a standard smoothing argument turns this
+into H\"older continuity. The steering is checked by a finite computation over all relative positions that can occur.
+
+Section~\ref{sec:setting} introduces the coordinates and proves the existence of the limit and of the fibre identity.
+Section~\ref{sec:coupling} defines the fibre dynamics and proves the coupling lemma. Section~\ref{sec:holder} derives
+the H\"older estimate, and Section~\ref{sec:open} collects open problems.
+
+\section{Coordinates and the density equation}\label{sec:setting}
+
+This section fixes coordinates, proves that the limit exists and lifts the densities to a torus, where they satisfy
+a fibre identity. The substitution matrix is
+\[
+M=\begin{pmatrix}1&1&1\\1&0&0\\0&1&0\end{pmatrix},
+\]
+with characteristic polynomial $P(X)=X^3-X^2-X-1$. Both critical values of $P$ are negative and $\pm1$ are not roots,
+so $P$ is irreducible with one real root $\lambda$, and $1.83<\lambda<1.85$. Let $\beta$ be the root with positive
+imaginary part and $r=|\beta|=\lambda^{-1/2}<3/4$. For $v=(a,b,c)\in\R^3$ put
+\[
+\ell(v)=a+b(\lambda-1)+c/\lambda,\qquad \chi(v)=a+b(\beta-1)+c/\beta,\qquad z(v)=(\ell(v),\chi(v)).
+\]
+Each row $(1,t-1,t^{-1})$ with $P(t)=0$ is a left eigenvector of $M$ for $t$, because $t^2-t=1+t^{-1}$. The three
+eigenvalues are distinct, so $z\colon\R^3\to\R\times\C$ is a real-linear isomorphism, $\chi$ identifies $H$ with $\C$,
+and $\chi\pi=\chi$. We work in the coordinate $\chi$ throughout. Let $e_i$ be the coordinate vectors and
+$L_i=\ell(e_i)\in(0,1]$.
+
+For a parent letter $j$ let $\mathcal W_j$ be its set of replacement words and $p_j(w)$ their probabilities. Write
+$w\colon d\to i$ if $w$ has an occurrence of the letter $i$ whose prefix in $w$ has count vector $d$; the possible $d$
+are $0$, $e_1$ and $e_2$, and $|\chi(d)|<5/3$ since $|\beta-1|^2=\lambda+1/\lambda<25/9$. With $S_d(x)=\beta x+\chi(d)$,
+every iterated prefix lies in the closed disc of radius $20/3$ about $0$.
+
+Let $\nu_i^{(n)}$ be the expected measure that counts only the prefixes followed by the letter $i$, in the coordinate
+$\chi$ and divided by $Q_n=|W_n|$, and let $\mathcal A$ be the operator that sends a vector of measures $(\mu_j)_j$ to
+\[
+(\mathcal A\mu)_i=\sum_{j}\sum_{w\in\mathcal W_j}\sum_{d:\,w\colon d\to i}p_j(w)\,(S_d)_*\mu_j .
+\]
+
+\begin{lemma}\label{lem:limit}
+The measures $\nu_i^{(n)}$ converge weakly to measures $\nu_i$ with $\nu=\lambda^{-1}\mathcal A\nu$, and
+$\sum_i\nu_i$ is the limit in Theorem~\ref{thm:main}.
+\end{lemma}
+
+\begin{proof}
+Both images of $1$ have the same letter counts, so the counts of $W_n$ are $M^ne_1$ and $Q_n$ is deterministic.
+Conditioning on $W_{n-k}$ gives $\nu^{(n)}=(Q_{n-k}/Q_n)\mathcal A^k\nu^{(n-k)}$ for $0\le k\le n$, because the counts of the
+full replacement blocks before an occurrence are determined by their parent letters. Replacing $\nu^{(n-k)}$ by its
+masses times $\delta_0$ changes the integral of a $1$-Lipschitz test function by at most $(20/3)r^k$, as the total mass
+is $1$. For fixed $k$ the integrals against the replaced measures converge, by the Perron asymptotics of $M$ applied to
+the count vectors, and $Q_{n-k}/Q_n\to\lambda^{-k}$. Letting $k\to\infty$ gives convergence against Lipschitz tests, hence
+weak convergence on the common compact support, and the fixed-point equation follows by continuity of the affine
+push-forwards.
+\end{proof}
+
+Put $R_i=\nu_i(\C)$. Let $\Lambda=z(\Z^3)$, a lattice of covolume $\mathcal V$, and $\T=(\R\times\C)/\Lambda$. The
+indicator lift of $\nu_i$ is the measure $\mathbf 1_{(-L_i,0]}(s)\,ds\,d\nu_i(x)$ on $\R\times\C$.
+
+\begin{lemma}\label{lem:haar}
+The sum over $i$ of the indicator lifts projects to $\bigl(\sum_iL_iR_i\bigr)$ times Haar probability on $\T$. Each
+$\nu_i$ has a density $f_i$, and with $K=\bigl(\sum_iL_iR_i\bigr)/\mathcal V$, for almost every point $(s,x)$ the sum of
+$\mathbf 1_{(-L_i,0]}(s')f_i(x')$ over the points $(s',x')\in(s,x)+\Lambda$ and the letters $i$ equals $K$. In particular
+$f_i\le K$ almost everywhere, and
+\begin{equation}\label{eq:density}
+f_i(x)=\sum_j\sum_{w\in\mathcal W_j}\sum_{d:\,w\colon d\to i}p_j(w)\,f_j\bigl((x-\chi(d))/\beta\bigr)
+\end{equation}
+for almost every $x$.
+\end{lemma}
+
+\begin{proof}
+At depth $n$, a prefix vector $v$ followed by the letter $i$ contributes the image in $\T$ of the points $(s,\chi(v))$,
+$-L_i<s\le0$. Subtracting $z(v)\in\Lambda$ turns this into the image of $(s-\ell(v),0)$, and these intervals partition
+$(-\ell(c(W_n)),0]$. The preimage of this segment under $z$ has direction $(1,\lambda^{-1},\lambda^{-2})$, on which every
+nonconstant character of $\T$ has nonzero frequency because $\lambda$ has degree three. So the normalised average over
+the segment tends to Haar probability, while its length divided by $Q_n$ tends to $\sum_iL_iR_i>0$. Integrating a
+continuous function on $\T$ over $s\in(-L_i,0]$ gives a continuous function of $x$, and the weak convergence of
+Lemma~\ref{lem:limit} yields the first statement.
+
+The quotient map is injective on small open sets and maps Lebesgue null sets to Haar null sets, so each indicator lift
+is absolutely continuous, and since $L_i>0$ so is $\nu_i$. Summing the lifted density over the lattice translates of a
+fundamental domain gives the fibre identity, and the bound $f_i\le K$ follows. Equation~\eqref{eq:density} is the
+density form of $\nu=\lambda^{-1}\mathcal A\nu$: the factor $\lambda^{-1}$ cancels the Jacobian $r^2=\lambda^{-1}$ of
+$S_d$.
+\end{proof}
+
+\section{A uniform coupling on the fibres}\label{sec:coupling}
+
+Let $D(s,x)=(\lambda s,\beta x)$. Then $Dz(v)=z(Mv)$, and $D\Lambda=\Lambda$ because $\det M=1$. A state of colour $j$
+is a point $(s,x)$ of a fibre $(s_0,x_0)+\Lambda$ with $0\le-s<L_j$ and $|x|\le7$; a fibre has finitely many states. Given
+a word $w\in\mathcal W_j$, the state $(s,x)$ selects the occurrence $w\colon d\to i$ with
+\[
+\ell(d)\le\lambda(-s)<\ell(d)+L_i,
+\]
+and these intervals partition $[0,\lambda L_j)$ because the counts of $w$ are $Me_j$. The new state has colour $i$ and
+position $D(s,x)+z(d)$, whose second coordinate has modulus at most $(3/4)\cdot7+5/3<7$. Choosing $w$ with law $p_j$
+defines a column-stochastic map from the states of a fibre to the states of its image under $D$. Let $g$ be a vector of
+planar densities supported in the disc of radius $7$. Acting on the weights $\mathbf 1_{(-L_j,0]}(s)g_j(x)$, this map
+gives the indicator lifts of the right-hand side of~\eqref{eq:density}. Indeed, for a child $i$ and prefix $d$ the
+candidate parent is $D^{-1}((s,x)-z(d))$, and the selection rule is exactly the condition that it lies in the parent's
+interval.
+
+\begin{lemma}\label{lem:merge}
+For any two states of one fibre there are choices of replacement words, one for each state at each step, after which
+the two states coincide within eight steps.
+\end{lemma}
+
+\begin{proof}
+Write the position of the second state relative to the first as $z(v)$ with $v\in\Z^3$, and let the colours be $i$ and
+$j$. The local coordinate $u=-s$ of the first state lies in
+\[
+J(v,i,j)=[0,L_i)\cap[\ell(v),\ell(v)+L_j),
+\]
+so only triples with $J(v,i,j)\ne\varnothing$ occur; these have $|\ell(v)|\le1$, and $|\chi(v)|\le14$ since both states
+lie in the disc of radius $7$. For $v=(a,b,c)$ this forces $|a|<70$, $|b|<54$ and $|c|<15$. Indeed
+$\operatorname{Re}\beta=(1-\lambda)/2$ and $\operatorname{Im}\beta>7/12$, which gives $|b-\lambda c|<24$, and
+\[
+\ell(v)-\operatorname{Re}\chi(v)=\frac{3\lambda-1}{2}(b-\lambda c)+\Bigl(2\lambda^2-\lambda+\frac1\lambda\Bigr)c,
+\]
+where the left side has modulus at most $15$, the first coefficient is less than $7/3$ and the coefficient of $c$
+exceeds $5$.
+
+If the two states choose words whose selected occurrences have colours $p,q$ and prefixes $d,e$, the new triple is
+$(Mv+e-d,p,q)$ and the new local coordinate is $\lambda u-\ell(d)$. For fixed words, the preimages of the intervals
+$J(Mv+e-d,p,q)$ under this map partition $J(v,i,j)$, and every triple with nonempty preimage satisfies the bounds above
+again, as $(3/4)\cdot14+2\cdot5/3<14$. Let $U_k(v,i,j)\subseteq J(v,i,j)$ be the set of local coordinates from which the
+two states cannot be merged within $k$ steps. Then $U_0(v,i,j)$ is empty if $v=0$ and $i=j$ and equals $J(v,i,j)$
+otherwise, and $U_{k+1}(v,i,j)$ is the intersection, over the pairs of words, of the union over their child triples of
+the preimages of the sets $U_k$. The recursion is exact, because for fixed words the children are uniquely selected,
+and merged states can choose the same word at every later step.
+
+All endpoints are of the form $\ell(v)$ plus a combination of the $L_i$, so they are represented exactly by integer
+triples in the basis $1,\lambda-1,\lambda^{-1}$, with division by $\lambda$ given by the inverse matrix. Comparisons
+use dyadic enclosures of $\lambda$ and the irreducibility of $P$, and the disc condition uses the identity
+\[
+4|\chi(v)|^2=\bigl(2a-b+(c-b)\lambda-c\lambda^2\bigr)^2+(b-\lambda c)^2(3\lambda^2-2\lambda-5),
+\]
+reduced modulo $P$. Among the $2679$ triples with $J(v,i,j)\ne\varnothing$ within the bounds, the number with
+$U_k(v,i,j)\ne\varnothing$ is
+\[
+\begin{array}{c|ccccccccc}
+k&0&1&2&3&4&5&6&7&8\\\hline
+&2676&2664&2622&2542&2376&2034&1362&372&0
+\end{array}
+\]
+so $U_8$ is empty for every triple.
+\end{proof}
+
+Run the two states with independent words while they differ and with the same word afterwards. Each state then follows
+the law of the substitution. Put $m=\min(p,1-p)$. A prescribed pair of choices has conditional probability at least
+$m^2$ at each step. By Lemma~\ref{lem:merge}, whose statement does not involve $p$, the states therefore merge within each
+block of eight steps with probability at least $m^{16}$, uniformly in the states at the start of the block. With
+$\rho=1-m^{16}$, the probability that they are still distinct after $n$
+steps is at most $\rho^{\lfloor n/8\rfloor}$. Coupling the normalisations, two nonnegative weight vectors on a fibre with
+common mass $K$ evolve into weight vectors at $\ell^1$ distance at most $2K\rho^{\lfloor n/8\rfloor}$.
+
+\section{H\"older continuity}\label{sec:holder}
+
+Write $(Tg)_i$ for the right-hand side of~\eqref{eq:density} with $g$ in place of $f$. Convolve each $f_i$ with a smooth
+nonnegative probability kernel supported in the disc of radius $1/4$ to obtain Lipschitz functions $g_i$, supported in
+the disc of radius $7$ since $20/3+1/4<7$. Their indicator lifts still have fibre mass $K$ almost everywhere, because the
+convolution in $x$ averages translates of the periodised Haar identity. Applying the coupling to the lifts of $g$ and of
+$f$, and using $Tf=f$,
+\[
+\max_i\|(T^ng)_i-f_i\|_{L^\infty(\C)}\le2K\rho^{\lfloor n/8\rfloor}.
+\]
+The estimate holds on almost every target fibre, because the automorphism of $\T$ induced by $D$ preserves Haar measure;
+hence at almost every point of the lift, as the quotient map is locally a translation; and by Fubini's theorem on an
+interval of length $L_i>0$, in the planar essential supremum. The functions $T^ng$ are continuous, so they converge
+uniformly to continuous representatives of the $f_i$.
+
+The coefficients of~\eqref{eq:density} have row sums at most $3$, so the Lipschitz constants of $T^ng$ grow at most by the
+factor $B=3/r=3\lambda^{1/2}$ per step. With $\eta=\rho^{1/8}$ the uniform error is at most a constant times
+$\eta^n$. For $0<h=|x-y|\le1$ take $n=\lfloor\log(1/h)/\log(B/\eta)\rfloor$; then $\eta^n$ and $B^nh$ are both
+at most constants times $h^\alpha$ with
+\[
+\alpha=\frac{-\log\eta}{\log(B/\eta)},
+\]
+which is about $1.359\cdot10^{-6}$ for $p=1/2$.
+For $h>1$ boundedness suffices. The sum $\sum_if_i$ has the same exponent, and the linear identification of $H$ with
+$\C$ changes distances by bounded factors, which proves Theorem~\ref{thm:main}. \qed
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{The optimal exponent.} What is the best H\"older exponent of $f$, and is $f$ Lipschitz, or smooth in the
+interior of the Rauzy fractal? The exponent obtained here comes from bounding the merge probability by that of one
+prescribed sequence of choices and the Lipschitz growth by the row sum $3$. The coupling controls differences of
+densities on a fibre and says nothing about their derivatives, so it cannot give more than H\"older regularity.
+\item \emph{Other random substitutions.} For which compatible irreducible Pisot random substitutions does the fibre
+dynamics merge any two states in a bounded number of steps, and can this be read off from a combinatorial condition,
+in the spirit of the coincidence conditions for deterministic substitutions \cite{ST}? Lemma~\ref{lem:merge} is a finite
+computation for the substitution $\vartheta_p$; the rest of the argument applies whenever such a lemma holds, but we
+have no criterion that predicts it.
+\item \emph{A convolution formula.} For the random Fibonacci substitution the densities are convolutions of an indicator
+function with an infinite Bernoulli convolution \cite[Proposition~3.15]{BSS}. Do the densities of $\vartheta_p$ admit a
+comparable representation? The coupling proves regularity without producing a formula, and a formula would be the
+natural route to the Fourier coefficients that enter the diffraction.
+\item \emph{Dependence on $p$.} As $p$ tends to $0$ or $1$ the substitution approaches a deterministic tribonacci
+substitution, whose Rauzy measure has an indicator function as density. Does the best H\"older exponent tend to zero,
+and at what rate? The proof gives an exponent of order $\min(p,1-p)^{16}$, because it uses only one sequence of choices
+of probability $\min(p,1-p)^{16}$ in each block of eight steps, and this bound need not reflect the true behaviour.
+\item \emph{Diffraction.} Is the expectation part of the diffraction of $\vartheta_p$ the diffraction of a weighted model
+set with weights given by $f$, so that it is pure point \cite[Question~8.8]{GMRS}? Continuity of $f$ is the property used
+for this in \cite[Theorem~3.18]{BSS}, which quotes \cite[Theorem~9.5]{BG}, but the identification of the expectation part with a weighted model set is a
+separate step that the present argument does not address.
+\end{enumerate}
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The certificate is distributed with the source files at
+\url{https://github.com/yspennstate/holder-density-random-tribonacci-rauzy-measure}. The script
+\texttt{certify.py} computes the sets $U_k$ of Lemma~\ref{lem:merge} in exact arithmetic and, independently, tests
+the merging by enumerating the prefix vectors that can occur; its output is \texttt{CERTIFY.log}. The script
+\texttt{check\_merger.py} is a second, independently written exact check of the same table, with output
+\texttt{CHECK.log}. Both use Python~3 and its standard library only. The work used Math Brain~\cite{MathBrainRepo}.
+\end{sloppypar}
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which Question~8.9 of \cite{GMRS} was taken. The argument rests on the
+construction of the Rauzy measure and the bounded density by Gohlke, Mitchell, Rust and Samuel
+\cite[Section~5]{GMRS};
+the new steps are Lemma~\ref{lem:merge} and its use in Section~\ref{sec:holder}. Three AI sessions worked on it: two
+OpenAI Codex sessions (model gpt-6.2-sol) and one Claude Opus 5.5 (Anthropic) session, which consulted a second Claude
+model acting as reviewer. One Codex session proposed and wrote the proof for $p=1/2$ with its certificate. The other
+refereed it, rederiving each step and writing an independent exact check of the merging table. The Claude session
+checked the proof, reconciled the counts of the two certificates, compared the statements of \cite{GMRS} and \cite{BSS}
+with the sources, extended the statement to all $p$, wrote the present text and formulated the open problems. No proof assistant was used. The human author directed and authorized the final
+release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and
+sole scholarly responsibility.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{9}
+\bibitem{BG}
+M.~Baake and U.~Grimm, \emph{Aperiodic Order. Vol.~1: A Mathematical Invitation}, Cambridge University Press,
+Cambridge, 2013.
+
+\bibitem{BSS}
+M.~Baake, T.~Spindeler and N.~Strungaru, \emph{Diffraction of compatible random substitutions in one dimension},
+Indag.\ Math.\ (N.S.) \textbf{29} (2018), 1031--1071. arXiv:1712.00323.
+
+\bibitem{GMRS}
+P.~Gohlke, A.~Mitchell, D.~Rust and T.~Samuel, \emph{Rauzy fractals of random substitutions}, Adv.\ Math.\
+\textbf{485} (2026), Paper No.~110713. \url{https://doi.org/10.1016/j.aim.2025.110713}; arXiv:2401.06732.
+
+\bibitem{ST}
+A.~Siegel and J.~M.~Thuswaldner, \emph{Topological properties of Rauzy fractals}, M\'em.\ Soc.\ Math.\ Fr.\ (N.S.)
+\textbf{118} (2009). \url{https://doi.org/10.24033/msmf.430}
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\end{document}
