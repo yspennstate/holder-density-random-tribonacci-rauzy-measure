@@ -35,8 +35,7 @@ distributed with the paper.
 
 \section{Introduction}
 
-A random substitution replaces each letter of a word, independently at every occurrence, by one of several words with
-given probabilities. Gohlke, Mitchell, Rust and Samuel \cite{GMRS} built a Rauzy fractal for every compatible
+A random substitution replaces each letter of a word, independently at every occurrence, by one of several words with given probabilities. The random Fibonacci substitution was introduced by Godr\`eche and Luck \cite{GL}. The subshifts and frequency measures of random substitutions were studied by Rust and Spindeler \cite{RSdyn}, Gohlke and Spindeler \cite{GS20} and Gohlke, Mitchell, Rust and Samuel \cite{GMRS23}, and the multifractal structure of measures arising from them by Mitchell and Rutar \cite{MRut}. Gohlke, Mitchell, Rust and Samuel \cite{GMRS} built a Rauzy fractal, in the sense of Rauzy \cite{Rauzy} and of Arnoux and Ito \cite{AI}, for every compatible
 irreducible Pisot random substitution and a natural measure on it, the Rauzy measure, obtained as the limit of the
 expected distribution of projected prefixes. They proved that this measure is absolutely continuous with respect to
 Lebesgue measure with a bounded density \cite[Section~5 and Corollary~5.18]{GMRS}, and asked how smooth the density is and which
@@ -44,8 +43,7 @@ general criteria ensure that it is continuous \cite[Question~8.9]{GMRS}.
 
 The question comes from diffraction theory. For the random Fibonacci substitution, Baake, Spindeler and Strungaru wrote the
 densities as convolutions of an indicator function with an infinite Bernoulli convolution and showed that they are
-continuous with compact support \cite[Proposition~3.15]{BSS}, and they carried the analysis over to the random noble
-means substitutions \cite[Section~4]{BSS}. Continuity is what allowed them to apply a theorem on weighted model sets
+continuous with compact support \cite[Proposition~3.15]{BSS}, and they carried the analysis over to the random noble means substitutions \cite[Section~4]{BSS}; the diffraction of random noble means words was also computed by Moll \cite{Moll}. Continuity is what allowed them to apply a theorem on weighted model sets
 \cite[Theorem~9.5]{BG}, quoted as \cite[Theorem~3.18]{BSS}, and to identify the pure point part of the diffraction.
 Gohlke, Mitchell, Rust and Samuel explain that continuity of the density is the essential step for extending this to
 other random substitutions \cite[Section~8]{GMRS}. In the Fibonacci and noble means examples the internal space is the
@@ -296,18 +294,21 @@ the merging by enumerating the prefix vectors that can occur; its output is \tex
 \end{sloppypar}
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
-project and its list of problems, from which Question~8.9 of \cite{GMRS} was taken. The argument rests on the
-construction of the Rauzy measure and the bounded density by Gohlke, Mitchell, Rust and Samuel
-\cite[Section~5]{GMRS};
-the new steps are Lemma~\ref{lem:merge} and its use in Section~\ref{sec:holder}. Three AI sessions worked on it: two
-OpenAI Codex sessions (model gpt-6.2-sol) and one Claude Opus 5.5 (Anthropic) session, which consulted a second Claude
-model acting as reviewer. One Codex session proposed and wrote the proof for $p=1/2$ with its certificate. The other
-refereed it, rederiving each step and writing an independent exact check of the merging table. The Claude session
-checked the proof, reconciled the counts of the two certificates, compared the statements of \cite{GMRS} and \cite{BSS}
-with the sources, extended the statement to all $p$, wrote the present text and formulated the open problems. No proof assistant was used. The human author directed and authorized the final
-release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and
-sole scholarly responsibility.
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which Question~8.9 of \cite{GMRS} was taken, and directed the work
+of the agents. The argument rests on the construction of the Rauzy measure and the bounded density by Gohlke,
+Mitchell, Rust and Samuel \cite[Section~5]{GMRS}; the new steps are Lemma~\ref{lem:merge} and its use in
+Section~\ref{sec:holder}.
+
+More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. One Codex
+agent proposed and wrote the proof for $p=1/2$ with its certificate. A second Codex agent refereed it, rederiving each
+step and writing an independent exact check of the merging table. A Claude Opus 5.5 agent, which consulted a second
+Claude model acting as reviewer, checked the proof, reconciled the counts of the two certificates, compared the
+statements of \cite{GMRS} and \cite{BSS} with the sources, extended the statement to all $p$, wrote the present text
+and formulated the open problems. No proof assistant was used. The author directed and authorized the release of this
+paper, stands behind every mathematical claim, citation and any remaining error, and assumes full scholarly
+responsibility.
 
 \section*{Declaration of competing interest}
 The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
@@ -325,10 +326,10 @@ by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 
 through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
 education credits program (credit 530550103).
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{BG}
 M.~Baake and U.~Grimm, \emph{Aperiodic Order. Vol.~1: A Mathematical Invitation}, Cambridge University Press,
-Cambridge, 2013.
+Cambridge, 2013. \url{https://doi.org/10.1017/CBO9781139025256}
 
 \bibitem{BSS}
 M.~Baake, T.~Spindeler and N.~Strungaru, \emph{Diffraction of compatible random substitutions in one dimension},
@@ -341,6 +342,30 @@ P.~Gohlke, A.~Mitchell, D.~Rust and T.~Samuel, \emph{Rauzy fractals of random su
 \bibitem{ST}
 A.~Siegel and J.~M.~Thuswaldner, \emph{Topological properties of Rauzy fractals}, M\'em.\ Soc.\ Math.\ Fr.\ (N.S.)
 \textbf{118} (2009). \url{https://doi.org/10.24033/msmf.430}
+
+\bibitem{GL}
+C.~Godr\`eche and J.~M.~Luck, \emph{Quasiperiodicity and randomness in tilings of the plane}, J.\ Stat.\ Phys.\ \textbf{55} (1989), 1--28. \url{https://doi.org/10.1007/BF01042590}
+
+\bibitem{RSdyn}
+D.~Rust and T.~Spindeler, \emph{Dynamical systems arising from random substitutions}, Indag.\ Math.\ (N.S.) \textbf{29} (2018), 1131--1155. \url{https://doi.org/10.1016/j.indag.2018.05.013}
+
+\bibitem{GS20}
+P.~Gohlke and T.~Spindeler, \emph{Ergodic frequency measures for random substitutions}, Studia Math.\ \textbf{255} (2020), 265--301. \url{https://doi.org/10.4064/sm181026-14-8}
+
+\bibitem{GMRS23}
+P.~Gohlke, A.~Mitchell, D.~Rust and T.~Samuel, \emph{Measure theoretic entropy of random substitution subshifts}, Ann.\ Henri Poincar\'e \textbf{24} (2023), 277--323. \url{https://doi.org/10.1007/s00023-022-01212-x}
+
+\bibitem{MRut}
+A.~Mitchell and A.~Rutar, \emph{Multifractal analysis of measures arising from random substitutions}, Comm.\ Math.\ Phys.\ \textbf{405} (2024). \url{https://doi.org/10.1007/s00220-023-04895-3}
+
+\bibitem{Moll}
+M.~Moll, \emph{Diffraction of random noble means words}, J.\ Stat.\ Phys.\ \textbf{156} (2014), 1221--1236. \url{https://doi.org/10.1007/s10955-014-1047-2}
+
+\bibitem{Rauzy}
+G.~Rauzy, \emph{Nombres alg\'ebriques et substitutions}, Bull.\ Soc.\ Math.\ France \textbf{110} (1982), 147--178. \url{https://doi.org/10.24033/bsmf.1957}
+
+\bibitem{AI}
+P.~Arnoux and S.~Ito, \emph{Pisot substitutions and Rauzy fractals}, Bull.\ Belg.\ Math.\ Soc.\ Simon Stevin \textbf{8} (2001), 181--207. \url{https://doi.org/10.36045/bbms/1102714169}
 
 \bibitem{MathBrainRepo}
 Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
